@@ -92,6 +92,14 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <button class="secondary quick-button" onclick="openReefMat()">ReefMat</button>
 </div>
 </div>
+<div class="card" id="levelkeeper-card">
+<h3>Water level · Reef Factory Level Keeper</h3>
+<div class="grid" id="levelKeeperMetrics">
+<div class="card"><div class="muted">Water level</div><div class="metric" id="lkLevel">Loading…</div><div class="status muted" id="lkConnection">Connecting to Worker</div></div>
+<div class="card"><div class="muted">Refilled today</div><div class="metric" id="lkRefill">—</div><div class="small">millilitres</div></div>
+</div>
+<div class="small" id="lkUpdated">Waiting for first reading…</div>
+</div>
 <div class="card">
 <h3>Water quality status</h3>
 <div id="overallStatus"></div>
@@ -299,6 +307,12 @@ function openParameter(key){
  document.getElementById("parameter").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function openEquipment(name){
+ if(name==="Reef Factory Level Keeper"){
+  const navButton=[...document.querySelectorAll("nav button")].find(b=>b.textContent.trim()==="Overview");
+  showPage("overview",navButton);
+  document.getElementById("levelkeeper-card").scrollIntoView({behavior:"smooth",block:"center"});
+  return;
+ }
  const navButton=[...document.querySelectorAll("nav button")].find(b=>b.textContent.trim()==="Equipment");
  showPage("equipment",navButton);
  const card=[...document.querySelectorAll("#equipmentList .card")].find(c=>c.querySelector("h3")?.textContent===name);
@@ -653,6 +667,52 @@ function renderRedSea(){
     mat.appendChild(card);
   });
 }
+// Live Reef Factory Level Keeper data from the Cloudflare Worker.
+const LEVEL_KEEPER_API = "https://reef-temperature.gerbenbouma.workers.dev/levelkeeper";
+
+async function refreshLevelKeeper(){
+ const levelEl=document.getElementById("lkLevel");
+ const refillEl=document.getElementById("lkRefill");
+ const connectionEl=document.getElementById("lkConnection");
+ const updatedEl=document.getElementById("lkUpdated");
+
+ try{
+  const response=await fetch(LEVEL_KEEPER_API,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  const reading=await response.json();
+  if(typeof reading.level!=="string" ||
+     typeof reading.refilledTodayMl!=="number"){
+   throw new Error("Unexpected Level Keeper response");
+  }
+
+  levelEl.textContent=reading.level;
+  levelEl.className="metric "+(
+   reading.level==="Normal"?"good":
+   reading.level==="High water"||reading.level==="Low water"?"warn":""
+  );
+  refillEl.textContent=reading.refilledTodayMl.toLocaleString();
+  connectionEl.textContent="Connected to Cloudflare";
+  connectionEl.className="status good";
+
+  const stamp=reading.timestamp?new Date(reading.timestamp):null;
+  if(stamp && !Number.isNaN(stamp.getTime())){
+   const ageMinutes=(Date.now()-stamp.getTime())/60000;
+   if(ageMinutes>2){
+    connectionEl.textContent="Last reading is "+Math.round(ageMinutes)+" min old";
+    connectionEl.className="status warn";
+   }
+   updatedEl.textContent="Last received: "+stamp.toLocaleString();
+  }else{
+   updatedEl.textContent="Reading received; timestamp unavailable.";
+  }
+ }catch(error){
+  connectionEl.textContent="Worker unavailable";
+  connectionEl.className="status bad";
+  updatedEl.textContent="Could not load Level Keeper data: "+error.message;
+ }
+}
+
 function render(){
  renderOverview();
  renderHistory();
@@ -688,6 +748,8 @@ function importData(){
 
 document.getElementById("chartParameter").addEventListener("change",drawChart);
 render();
+refreshLevelKeeper();
+setInterval(refreshLevelKeeper,30000);
 </script>
 </body>
 </html>
