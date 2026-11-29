@@ -56,6 +56,8 @@ gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 .small{font-size:11px;color:var(--muted)}
 hr{border:0;border-top:1px solid var(--border);margin:12px 0}
+
+.water-widget-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.water-widget{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-height:170px;padding:12px 8px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;text-align:center}.water-widget .widget-title{font-size:12px;font-weight:700;line-height:1.25}.water-widget .widget-value{font-size:15px;font-weight:700}.water-widget .widget-sub{font-size:10px;color:var(--muted)}.water-icon{width:82px;height:88px;display:block;overflow:visible}.ro-settings{align-self:flex-end;width:28px;height:28px;padding:4px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;display:grid;place-items:center}.ro-settings svg{width:17px;height:17px}.water-widget.ro-widget{gap:3px}.water-widget.ro-widget .water-icon{height:78px}.level-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}.level-modal-backdrop.open{display:flex}.level-modal{width:min(100%,380px);background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 18px 55px rgba(0,0,0,.45)}.level-modal h3{margin-bottom:8px}.level-modal .modal-actions{display:flex;gap:8px;justify-content:flex-end}@media(max-width:480px){.water-widget-grid{gap:7px}.water-widget{min-height:160px;padding:9px 5px}.water-icon{width:68px;height:80px}.water-widget .widget-title{font-size:11px}}
 </style>
 </head>
 <body>
@@ -82,7 +84,7 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <h3>Quick access</h3>
 <div class="grid quick-grid">
 <button class="secondary quick-button" onclick="openEquipment('INKBIRD temperature controller')">Temperature (INKBIRD)</button>
-<button class="secondary quick-button" onclick="openEquipment('Reef Factory Level Keeper')">Water level</button>
+<button class="secondary quick-button" onclick="openEquipment('Reef Factory Level Keeper')">Level Keeper</button>
 <button class="secondary quick-button" onclick="openDoser(1)">Doser 1</button>
 <button class="secondary quick-button" onclick="openDoser(2)">Doser 2</button>
 <button class="secondary quick-button" onclick="openDoser(3)">Doser 3</button>
@@ -92,7 +94,11 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <button class="secondary quick-button" onclick="openReefMat()">ReefMat</button>
 </div>
 </div>
-<div class="card" id="levelkeeper-card">
+<div class="card" id="water-ro-card"><h3>Water level & RO reservoir</h3><div class="water-widget-grid">
+<button class="water-widget" type="button" onclick="openEquipment('Reef Factory Level Keeper')" aria-label="Aquarium water level"><span class="widget-title">Aquarium water level</span><svg class="water-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="tankClip"><rect x="15" y="12" width="70" height="78" rx="5"/></clipPath></defs><rect x="15" y="12" width="70" height="78" rx="5" fill="#0a1724" stroke="#a9c5d9" stroke-width="4"/><g clip-path="url(#tankClip)"><path id="tankWaterArea" d="M17 34 Q28 28 39 34 T61 34 T83 34 L83 88 L17 88 Z" fill="#56d6a0"/><path id="tankWaterWave" d="M17 34 Q28 28 39 34 T61 34 T83 34" fill="none" stroke="#edf5fc" stroke-width="2.5"/></g></svg><span class="widget-value" id="waterLevelButtonValue">Loading…</span><span class="widget-sub">Live Level Keeper</span></button>
+<button class="water-widget" type="button" onclick="openEquipment('Reef Factory Level Keeper')" aria-label="Refilled today"><span class="widget-title">Refilled today</span><svg class="water-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 10 H68 M38 10 V18 H62 V10 M30 18 H70 L77 87 Q77 92 71 92 H29 Q23 92 23 87 Z" fill="none" stroke="#a9c5d9" stroke-width="4" stroke-linejoin="round"/><path id="cylinderWaterArea" d="M27 58 H73 L70 87 H30 Z" fill="#ffbd69"/><path id="cylinderWaterLine" d="M27 58 H73" stroke="#edf5fc" stroke-width="2.5"/><g stroke="#a9c5d9" stroke-width="2"><path d="M66 32 H74 M66 42 H74 M66 52 H74 M66 62 H74 M66 72 H74"/></g></svg><span class="widget-value" id="refillButtonValue">— mL</span><span class="widget-sub">Scale: 2,000 mL</span></button>
+<div class="water-widget ro-widget"><button class="ro-settings" type="button" onclick="openROSettings()" aria-label="Set RO reservoir level" title="Set RO reservoir level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 15l2 2-3 3-2-2M5 9 3 7l3-3 2 2M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><span class="widget-title">RO reservoir</span><svg class="water-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 17 H72 V27 H79 Q84 27 84 33 V83 Q84 90 77 90 H23 Q16 90 16 83 V33 Q16 27 21 27 H28 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="4" stroke-linejoin="round"/><path id="roWaterArea" d="M20 55 H80 V82 Q80 86 76 86 H24 Q20 86 20 82 Z" fill="#4bb8e8"/><path id="roWaterLine" d="M20 55 H80" stroke="#edf5fc" stroke-width="2.5"/><g stroke="#a9c5d9" stroke-width="2"><path d="M67 38 H77 M67 48 H77 M67 58 H77 M67 68 H77 M67 78 H77"/></g></svg><span class="widget-value" id="roLevelValue">Set level</span><span class="widget-sub" id="roLevelSub">Capacity: 25 L</span></div></div></div>
+<div class="level-modal-backdrop" id="roSettingsModal" role="dialog" aria-modal="true" aria-labelledby="roModalTitle" onclick="closeROSettings(event)"><div class="level-modal" onclick="event.stopPropagation()"><h3 id="roModalTitle">RO reservoir setting</h3><p class="muted">Set the amount of water currently in the reservoir. Estimated remaining water subtracts today's Level Keeper refill total.</p><label for="roSetLevelInput">Current reservoir level (litres, max 25 L)</label><input type="number" id="roSetLevelInput" min="0" max="25" step="0.1" placeholder="e.g. 20"><div class="modal-actions"><button class="secondary" type="button" onclick="closeROSettings()">Cancel</button><button type="button" onclick="saveROSettings()">Save level</button></div></div></div><div class="card" id="levelkeeper-card">
 <h3>Water level · Reef Factory Level Keeper</h3>
 <div class="grid" id="levelKeeperMetrics">
 <div class="card"><div class="muted">Water level</div><div class="metric" id="lkLevel">Loading…</div><div class="status muted" id="lkConnection">Connecting to Worker</div></div>
@@ -667,7 +673,15 @@ function renderRedSea(){
     mat.appendChild(card);
   });
 }
-// Live Reef Factory Level Keeper data from the Cloudflare Worker.
+// RO reservoir display and calculation.\nfunction openROSettings(){const modal=document.getElementById("roSettingsModal"),input=document.getElementById("roSetLevelInput");input.value=Number.isFinite(Number(data.roReservoirSetLitres))?data.roReservoirSetLitres:"";modal.classList.add("open");input.focus();}
+function closeROSettings(event){if(event&&event.target!==document.getElementById("roSettingsModal"))return;document.getElementById("roSettingsModal").classList.remove("open");}
+function saveROSettings(){const input=document.getElementById("roSetLevelInput"),value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0||value>25){alert("Enter a reservoir level from 0 to 25 litres.");return;}data.roReservoirSetLitres=Math.round(value*10)/10;localStorage.setItem("reefData",JSON.stringify(data));document.getElementById("roSettingsModal").classList.remove("open");renderWaterWidgets();}
+let lastLevelKeeperRefill=0;
+function renderWaterWidgets(refillMl=lastLevelKeeperRefill){const level=data.lastLevelKeeperStatus||"Unknown",levelText=document.getElementById("waterLevelButtonValue");if(levelText)levelText.textContent=level;const refill=Number.isFinite(Number(refillMl))?Math.max(0,Number(refillMl)):0,refillText=document.getElementById("refillButtonValue");if(refillText)refillText.textContent=refill.toLocaleString()+" mL";
+let percent=75,color="#56d6a0";if(level==="High water"){percent=90;color="#ffbd69";}else if(level==="Low water"){percent=50;color="#ffbd69";}const y=12+78*(1-percent/100),waveY=y+3,area=document.getElementById("tankWaterArea"),wave=document.getElementById("tankWaterWave");if(area){area.setAttribute("d","M17 "+waveY+" Q28 "+(waveY-5)+" 39 "+waveY+" T61 "+waveY+" T83 "+waveY+" L83 88 L17 88 Z");area.setAttribute("fill",color);}if(wave)wave.setAttribute("d","M17 "+waveY+" Q28 "+(waveY-5)+" 39 "+waveY+" T61 "+waveY+" T83 "+waveY);
+const cylPct=Math.min(1,refill/2000),cylY=87-cylPct*55,cylArea=document.getElementById("cylinderWaterArea"),cylLine=document.getElementById("cylinderWaterLine");if(cylArea)cylArea.setAttribute("d","M27 "+cylY+" H73 L70 87 H30 Z");if(cylLine)cylLine.setAttribute("d","M27 "+cylY+" H73");
+const setLevel=Number(data.roReservoirSetLitres),roValue=document.getElementById("roLevelValue"),roSub=document.getElementById("roLevelSub"),roArea=document.getElementById("roWaterArea"),roLine=document.getElementById("roWaterLine");if(!Number.isFinite(setLevel)){if(roValue)roValue.textContent="Set level";if(roSub)roSub.textContent="Capacity: 25 L";if(roArea)roArea.setAttribute("d","M20 86 H80 V86 Z");if(roLine)roLine.setAttribute("d","M20 86 H80");}else{const current=Math.max(0,Math.min(25,setLevel-refill/1000)),yro=86-current/25*60;if(roValue)roValue.textContent=current.toFixed(1)+" L";if(roSub)roSub.textContent="of 25 L · set "+setLevel.toFixed(1)+" L";if(roArea)roArea.setAttribute("d","M20 "+yro+" H80 V82 Q80 86 76 86 H24 Q20 86 20 82 Z");if(roLine)roLine.setAttribute("d","M20 "+yro+" H80");}}
+\n// Live Reef Factory Level Keeper data from the Cloudflare Worker.
 const LEVEL_KEEPER_API = "https://reef-temperature.gerbenbouma.workers.dev/levelkeeper";
 
 async function refreshLevelKeeper(){
@@ -686,7 +700,7 @@ async function refreshLevelKeeper(){
    throw new Error("Unexpected Level Keeper response");
   }
 
-  levelEl.textContent=reading.level;
+  levelEl.textContent=reading.level;\n  data.lastLevelKeeperStatus=reading.level;\n  lastLevelKeeperRefill=reading.refilledTodayMl;\n  renderWaterWidgets(reading.refilledTodayMl);
   levelEl.className="metric "+(
    reading.level==="Normal"?"good":
    reading.level==="High water"||reading.level==="Low water"?"warn":""
@@ -707,7 +721,7 @@ async function refreshLevelKeeper(){
    updatedEl.textContent="Reading received; timestamp unavailable.";
   }
  }catch(error){
-  connectionEl.textContent="Worker unavailable";
+  renderWaterWidgets(lastLevelKeeperRefill);\n  connectionEl.textContent="Worker unavailable";
   connectionEl.className="status bad";
   updatedEl.textContent="Could not load Level Keeper data: "+error.message;
  }
