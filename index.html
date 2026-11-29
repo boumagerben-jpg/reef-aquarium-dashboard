@@ -1138,3 +1138,22 @@ setInterval(refreshLevelKeeper,30000);
  .water-widget-grid .water-widget.ro-widget > .ro-widget-header .ro-settings{top:5px!important;right:5px!important}
 }
 </style>
+
+<style>
+/* Increase the three water icons by 10% while retaining absolute centring. */
+.water-widget-grid .water-widget.aquarium-widget > .tank-icon{
+ width:96.8%!important;height:57.2%!important;
+}
+.water-widget-grid .water-widget.refill-widget > .measuring-cylinder-icon{
+ width:88%!important;height:59.4%!important;
+}
+.water-widget-grid .water-widget.ro-widget > .ro-icon{
+ width:90.2%!important;height:59.4%!important;
+}
+@media(max-width:480px){
+ .water-widget-grid .water-widget > .water-icon{width:88%!important;height:51.7%!important}
+ .water-widget-grid .water-widget.aquarium-widget > .tank-icon{width:99%!important;height:55%!important}
+ .water-widget-grid .water-widget.refill-widget > .measuring-cylinder-icon{width:90.2%!important;height:57.2%!important}
+ .water-widget-grid .water-widget.ro-widget > .ro-icon{width:92.4%!important;height:57.2%!important}
+}
+</style>
