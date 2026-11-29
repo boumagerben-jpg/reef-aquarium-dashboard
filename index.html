@@ -99,7 +99,7 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 </div>
 </div>
 <div class="card" id="water-ro-card">
-<div class="water-card-header"><h3>Water level &amp; RO reservoir</h3><button class="water-refresh" type="button" onclick="refreshLevelKeeper()" aria-label="Refresh Level Keeper reading" title="Refresh reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 9a7.5 7.5 0 0 1 12.7-2L20 12M4 17v-5h5"/><path d="M19.2 15a7.5 7.5 0 0 1-12.7 2L4 12"/></svg></button></div>
+<div class="water-card-header"><h3>Water level &amp; RO reservoir</h3><button class="water-refresh" type="button" onclick="refreshLevelKeeper(true)" aria-label="Refresh Level Keeper reading" title="Refresh reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 9a7.5 7.5 0 0 1 12.7-2L20 12M4 17v-5h5"/><path d="M19.2 15a7.5 7.5 0 0 1-12.7 2L4 12"/></svg></button></div>
 <div class="water-widget-grid">
 <button class="water-widget aquarium-widget" type="button" onclick="openEquipment('Reef Factory Level Keeper')" aria-label="Aquarium water level"><span class="widget-title">Aquarium water level</span><svg class="water-icon tank-icon" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="tankClip"><rect x="15" y="12" width="70" height="78" rx="5"/></clipPath></defs><rect x="15" y="12" width="70" height="78" rx="5" fill="#0a1724" stroke="#a9c5d9" stroke-width="4"/><g clip-path="url(#tankClip)"><path id="tankWaterArea" d="M17 34 Q22.5 28 28 34 T39 34 T50 34 T61 34 T72 34 T83 34 L83 88 L17 88 Z" fill="#56d6a0"/><path id="tankWaterWave" d="M17 34 Q22.5 28 28 34 T39 34 T50 34 T61 34 T72 34 T83 34" fill="none" stroke="#edf5fc" stroke-width="2.5"/></g></svg><span class="widget-value" id="waterLevelButtonValue">Loading…</span></button>
 <button class="water-widget refill-widget" type="button" onclick="openEquipment('Reef Factory Level Keeper')" aria-label="Refilled today"><span class="widget-title">Refilled yesterday</span><svg class="water-icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 10 H68 M38 10 V18 H62 V10 M30 18 H70 L77 87 Q77 92 71 92 H29 Q23 92 23 87 Z" fill="none" stroke="#a9c5d9" stroke-width="4" stroke-linejoin="round"/><path id="cylinderWaterArea" d="M27 58 H73 L70 87 H30 Z" fill="#ffbd69"/><path id="cylinderWaterLine" d="M27 58 H73" stroke="#edf5fc" stroke-width="2.5"/><g stroke="#a9c5d9" stroke-width="2"><path d="M66 32 H74 M66 42 H74 M66 52 H74 M66 62 H74 M66 72 H74"/></g></svg><span class="widget-value" id="refillButtonValue">— mL</span></button>
@@ -695,37 +695,53 @@ const setLevel=Number(data.roReservoirSetLitres),roValue=document.getElementById
 // Live Reef Factory Level Keeper data from the Cloudflare Worker.
 const LEVEL_KEEPER_API = "https://reef-temperature.gerbenbouma.workers.dev/levelkeeper";
 
-async function refreshLevelKeeper(){
+let levelKeeperRefreshInProgress=false;
+async function refreshLevelKeeper(requestFresh=false){
+ if(levelKeeperRefreshInProgress)return;
+ levelKeeperRefreshInProgress=true;
  const levelEl=document.getElementById("lkLevel");
  const refillEl=document.getElementById("lkRefill");
  const connectionEl=document.getElementById("lkConnection");
  const updatedEl=document.getElementById("lkUpdated");
-
+ const refreshButton=document.querySelector(".water-refresh");
+ let refreshTimedOut=false;
  try{
-  const response=await fetch(LEVEL_KEEPER_API,{cache:"no-store"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-
-  const reading=await response.json();
-  if(typeof reading.level!=="string" ||
-     typeof reading.refilledTodayMl!=="number"){
-   throw new Error("Unexpected Level Keeper response");
+  const previousResponse=await fetch(LEVEL_KEEPER_API,{cache:"no-store"});
+  if(!previousResponse.ok)throw new Error("HTTP "+previousResponse.status);
+  let reading=await previousResponse.json();
+  const previousStamp=reading.timestamp?new Date(reading.timestamp).getTime():0;
+  if(requestFresh){
+   if(refreshButton)refreshButton.disabled=true;
+   updatedEl.textContent="Requesting a fresh Level Keeper reading…";
+   const requestResponse=await fetch(LEVEL_KEEPER_API+"/refresh",{method:"POST",cache:"no-store"});
+   if(!requestResponse.ok)throw new Error("Refresh request HTTP "+requestResponse.status);
+   const deadline=Date.now()+35000;
+   let fresh=false;
+   while(Date.now()<deadline){
+    await new Promise(resolve=>setTimeout(resolve,2000));
+    const checkResponse=await fetch(LEVEL_KEEPER_API,{cache:"no-store"});
+    if(!checkResponse.ok)continue;
+    const check=await checkResponse.json();
+    const checkStamp=check.timestamp?new Date(check.timestamp).getTime():0;
+    if(checkStamp>previousStamp){
+     reading=check;fresh=true;break;
+    }
+   }
+   refreshTimedOut=!fresh;
   }
-
+  if(typeof reading.level!=="string"||typeof reading.refilledTodayMl!=="number")
+   throw new Error("Unexpected Level Keeper response");
   levelEl.textContent=reading.level;
   data.lastLevelKeeperStatus=reading.level;
   lastLevelKeeperRefill=reading.refilledTodayMl;
   renderWaterWidgets(reading.refilledTodayMl);
-  levelEl.className="metric "+(
-   reading.level==="Normal"?"good":
-   reading.level==="High water"||reading.level==="Low water"?"warn":""
-  );
+  levelEl.className="metric "+(reading.level==="Normal"?"good":reading.level==="High water"||reading.level==="Low water"?"warn":"");
   refillEl.textContent=reading.refilledTodayMl.toLocaleString();
   connectionEl.textContent="Connected to Cloudflare";
   connectionEl.className="status good";
-
   const stamp=reading.timestamp?new Date(reading.timestamp):null;
   const cardTimeEl=document.getElementById("lkCardReadingTime");
-  if(stamp && !Number.isNaN(stamp.getTime())){
+  if(stamp&&!Number.isNaN(stamp.getTime())){
    const ageMinutes=(Date.now()-stamp.getTime())/60000;
    if(ageMinutes>2){
     connectionEl.textContent="Last reading is "+Math.round(ageMinutes)+" min old";
@@ -737,11 +753,16 @@ async function refreshLevelKeeper(){
    updatedEl.textContent="Reading received; timestamp unavailable.";
    if(cardTimeEl)cardTimeEl.textContent="Level Keeper reading: timestamp unavailable";
   }
+  if(refreshTimedOut)updatedEl.textContent+=" · Refresh timed out; background service may be offline.";
+  else if(requestFresh)updatedEl.textContent+=" · Fresh reading requested and received.";
  }catch(error){
   renderWaterWidgets(lastLevelKeeperRefill);
   connectionEl.textContent="Worker unavailable";
   connectionEl.className="status bad";
-  updatedEl.textContent="Could not load Level Keeper data: "+error.message;
+  updatedEl.textContent="Could not refresh Level Keeper data: "+error.message;
+ }finally{
+  if(refreshButton)refreshButton.disabled=false;
+  levelKeeperRefreshInProgress=false;
  }
 }
 
