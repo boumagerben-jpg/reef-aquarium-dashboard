@@ -928,3 +928,29 @@ setInterval(refreshLevelKeeper,30000);
 .water-widget-grid .water-widget.ro-widget .ro-settings{position:absolute!important;top:8px!important;right:8px!important;z-index:3!important;}
 @media(max-width:480px){.water-widget-grid .water-widget.ro-widget .ro-settings{top:6px!important;right:6px!important;}}
 </style>
+
+<style>
+/* Force text alignment on the actual grid children and nested RO title. */
+.water-widget-grid button.water-widget,
+.water-widget-grid .water-widget{ text-align:center!important; }
+.water-widget-grid .water-widget > .widget-title{
+  display:block!important;width:100%!important;text-align:center!important;
+  justify-self:center!important;align-self:start!important;
+}
+.water-widget-grid .water-widget > .widget-value{
+  display:block!important;width:100%!important;text-align:center!important;
+  justify-self:center!important;align-self:end!important;
+}
+.water-widget-grid .water-widget.ro-widget .ro-widget-header{
+  display:flex!important;width:100%!important;justify-content:center!important;
+  align-items:flex-start!important;text-align:center!important;
+}
+.water-widget-grid .water-widget.ro-widget .ro-widget-header .widget-title{
+  display:block!important;flex:1 1 100%!important;width:100%!important;
+  padding:0 25px!important;text-align:center!important;
+  margin-inline:auto!important;
+}
+.water-widget-grid .water-widget.ro-widget .widget-value{
+  text-align:center!important;justify-self:center!important;width:100%!important;
+}
+</style>
