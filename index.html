@@ -673,7 +673,8 @@ function renderRedSea(){
     mat.appendChild(card);
   });
 }
-// RO reservoir display and calculation.\nfunction openROSettings(){const modal=document.getElementById("roSettingsModal"),input=document.getElementById("roSetLevelInput");input.value=Number.isFinite(Number(data.roReservoirSetLitres))?data.roReservoirSetLitres:"";modal.classList.add("open");input.focus();}
+// RO reservoir display and calculation.
+function openROSettings(){const modal=document.getElementById("roSettingsModal"),input=document.getElementById("roSetLevelInput");input.value=Number.isFinite(Number(data.roReservoirSetLitres))?data.roReservoirSetLitres:"";modal.classList.add("open");input.focus();}
 function closeROSettings(event){if(event&&event.target!==document.getElementById("roSettingsModal"))return;document.getElementById("roSettingsModal").classList.remove("open");}
 function saveROSettings(){const input=document.getElementById("roSetLevelInput"),value=Number(input.value);if(input.value.trim()===""||!Number.isFinite(value)||value<0||value>25){alert("Enter a reservoir level from 0 to 25 litres.");return;}data.roReservoirSetLitres=Math.round(value*10)/10;localStorage.setItem("reefData",JSON.stringify(data));document.getElementById("roSettingsModal").classList.remove("open");renderWaterWidgets();}
 let lastLevelKeeperRefill=0;
@@ -681,7 +682,8 @@ function renderWaterWidgets(refillMl=lastLevelKeeperRefill){const level=data.las
 let percent=75,color="#56d6a0";if(level==="High water"){percent=90;color="#ffbd69";}else if(level==="Low water"){percent=50;color="#ffbd69";}const y=12+78*(1-percent/100),waveY=y+3,area=document.getElementById("tankWaterArea"),wave=document.getElementById("tankWaterWave");if(area){area.setAttribute("d","M17 "+waveY+" Q28 "+(waveY-5)+" 39 "+waveY+" T61 "+waveY+" T83 "+waveY+" L83 88 L17 88 Z");area.setAttribute("fill",color);}if(wave)wave.setAttribute("d","M17 "+waveY+" Q28 "+(waveY-5)+" 39 "+waveY+" T61 "+waveY+" T83 "+waveY);
 const cylPct=Math.min(1,refill/2000),cylY=87-cylPct*55,cylArea=document.getElementById("cylinderWaterArea"),cylLine=document.getElementById("cylinderWaterLine");if(cylArea)cylArea.setAttribute("d","M27 "+cylY+" H73 L70 87 H30 Z");if(cylLine)cylLine.setAttribute("d","M27 "+cylY+" H73");
 const setLevel=Number(data.roReservoirSetLitres),roValue=document.getElementById("roLevelValue"),roSub=document.getElementById("roLevelSub"),roArea=document.getElementById("roWaterArea"),roLine=document.getElementById("roWaterLine");if(!Number.isFinite(setLevel)){if(roValue)roValue.textContent="Set level";if(roSub)roSub.textContent="Capacity: 25 L";if(roArea)roArea.setAttribute("d","M20 86 H80 V86 Z");if(roLine)roLine.setAttribute("d","M20 86 H80");}else{const current=Math.max(0,Math.min(25,setLevel-refill/1000)),yro=86-current/25*60;if(roValue)roValue.textContent=current.toFixed(1)+" L";if(roSub)roSub.textContent="of 25 L · set "+setLevel.toFixed(1)+" L";if(roArea)roArea.setAttribute("d","M20 "+yro+" H80 V82 Q80 86 76 86 H24 Q20 86 20 82 Z");if(roLine)roLine.setAttribute("d","M20 "+yro+" H80");}}
-\n// Live Reef Factory Level Keeper data from the Cloudflare Worker.
+
+// Live Reef Factory Level Keeper data from the Cloudflare Worker.
 const LEVEL_KEEPER_API = "https://reef-temperature.gerbenbouma.workers.dev/levelkeeper";
 
 async function refreshLevelKeeper(){
@@ -700,7 +702,10 @@ async function refreshLevelKeeper(){
    throw new Error("Unexpected Level Keeper response");
   }
 
-  levelEl.textContent=reading.level;\n  data.lastLevelKeeperStatus=reading.level;\n  lastLevelKeeperRefill=reading.refilledTodayMl;\n  renderWaterWidgets(reading.refilledTodayMl);
+  levelEl.textContent=reading.level;
+  data.lastLevelKeeperStatus=reading.level;
+  lastLevelKeeperRefill=reading.refilledTodayMl;
+  renderWaterWidgets(reading.refilledTodayMl);
   levelEl.className="metric "+(
    reading.level==="Normal"?"good":
    reading.level==="High water"||reading.level==="Low water"?"warn":""
@@ -721,7 +726,8 @@ async function refreshLevelKeeper(){
    updatedEl.textContent="Reading received; timestamp unavailable.";
   }
  }catch(error){
-  renderWaterWidgets(lastLevelKeeperRefill);\n  connectionEl.textContent="Worker unavailable";
+  renderWaterWidgets(lastLevelKeeperRefill);
+  connectionEl.textContent="Worker unavailable";
   connectionEl.className="status bad";
   updatedEl.textContent="Could not load Level Keeper data: "+error.message;
  }
