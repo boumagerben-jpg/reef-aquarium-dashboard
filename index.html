@@ -112,24 +112,35 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <button class="water-widget auto-widget kh-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="AutoBalance KH">
 <span class="widget-title">KH</span>
 <svg class="water-icon kh-range-icon" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 0) scale(2 1) translate(-50 0)">
 <rect x="39" y="12" width="22" height="76" rx="4" fill="#0a1724" stroke="#a9c5d9" stroke-width="2"/>
 <path id="autoKhFill" d="M41 50 H59 V86 H41 Z" fill="#56d6a0"/>
 <path id="autoKhLine" d="M35 50 H65" stroke="#edf5fc" stroke-width="3" stroke-linecap="round"/>
-<g stroke="#a9c5d9" stroke-width="1.5"><path d="M30 12 H39 M30 42.4 H39 M30 57.6 H39 M30 88 H39"/></g>
+<g stroke="#a9c5d9" stroke-width="1.5"><path d="M30 12 H39 M30 42.4 H39 M30 57.6 H39 M30 88 H39"/></g></g>
 <g fill="#9bb0c4" font-size="8" font-family="sans-serif" text-anchor="end"><text x="27" y="15">9</text><text x="27" y="45">8.2</text><text x="27" y="60">7.8</text><text x="27" y="91">7</text></g>
 </svg>
 <span class="widget-value" id="autoKhValue">— dKH</span>
 </button>
 <button class="water-widget auto-widget ph-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="AutoBalance pH">
 <span class="widget-title">pH</span>
-<span class="auto-ph-value" id="autoPhValue">—</span>
+<svg class="water-icon auto-ph-dial" viewBox="0 0 100 100" aria-label="pH dial from 6 to 10">
+<path id="autoPhTrack" fill="none" stroke="#536779" stroke-width="8" stroke-linecap="round"/>
+<path id="autoPhGreen" fill="none" stroke="#56d6a0" stroke-width="8" stroke-linecap="round"/>
+<g id="autoPhTicks" fill="#9bb0c4" font-family="sans-serif" font-size="7" text-anchor="middle"></g>
+<path id="autoPhNeedle" d="M50 53 L50 20" stroke="#edf5fc" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="50" cy="53" r="4.5" fill="#edf5fc"/>
+<text id="autoPhValue" x="50" y="72" fill="#edf5fc" font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle">—</text>
+</svg>
 </button>
 <button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="AutoBalance reagent remaining">
 <span class="widget-title">Reagent</span>
 <svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 0) scale(2 1) translate(-50 0)">
 <path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
 <path id="autoReagentFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
 <path id="autoReagentWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<path class="autoReagentFill-start-marker" d="M34 33 H66" fill="none" stroke="#edf5fc" stroke-width="0.8" stroke-linecap="round"/>
+</g>
 <text id="autoReagentVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">— mL</text>
 </svg>
 <span class="widget-sub" id="autoReagentCapacity">Capacity unavailable</span>
@@ -137,9 +148,12 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="KH fluid remaining">
 <span class="widget-title">KH fluid</span>
 <svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 0) scale(2 1) translate(-50 0)">
 <path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
 <path id="autoKhFluidFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
 <path id="autoKhFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<path class="autoKhFluidFill-start-marker" d="M34 33 H66" fill="none" stroke="#edf5fc" stroke-width="0.8" stroke-linecap="round"/>
+</g>
 <text id="autoKhFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">— mL</text>
 </svg>
 <span class="widget-sub" id="autoKhFluidCapacity">Capacity unavailable</span>
@@ -147,9 +161,12 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="Ca fluid remaining">
 <span class="widget-title">Ca fluid</span>
 <svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 0) scale(2 1) translate(-50 0)">
 <path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
 <path id="autoCaFluidFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
 <path id="autoCaFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<path class="autoCaFluidFill-start-marker" d="M34 33 H66" fill="none" stroke="#edf5fc" stroke-width="0.8" stroke-linecap="round"/>
+</g>
 <text id="autoCaFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">— mL</text>
 </svg>
 <span class="widget-sub" id="autoCaFluidCapacity">Capacity unavailable</span>
@@ -157,9 +174,12 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="Trace fluid remaining">
 <span class="widget-title">Trace fluid</span>
 <svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 0) scale(2 1) translate(-50 0)">
 <path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
 <path id="autoTraceFluidFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
 <path id="autoTraceFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<path class="autoTraceFluidFill-start-marker" d="M34 33 H66" fill="none" stroke="#edf5fc" stroke-width="0.8" stroke-linecap="round"/>
+</g>
 <text id="autoTraceFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">— mL</text>
 </svg>
 <span class="widget-sub" id="autoTraceFluidCapacity">Capacity unavailable</span>
@@ -787,20 +807,24 @@ function findAutoMetric(root,aliases){
  }
  return walk(root);
 }
-function renderAutoBottle(prefix,volume,capacity){
- const fill=document.getElementById(prefix+"Fill"),wave=document.getElementById(prefix+"Wave"),label=document.getElementById(prefix+"Volume"),capacityLabel=document.getElementById(prefix+"Capacity");
+function renderAutoBottle(prefix,volume){
+ const fill=document.getElementById(prefix+"Fill"),wave=document.getElementById(prefix+"Wave"),label=document.getElementById(prefix+"Volume"),startLabel=document.getElementById(prefix+"Capacity"),marker=document.querySelector("."+prefix+"Fill-start-marker"),max=1100;
  if(!fill||!wave||!label)return;
- if(capacityLabel)capacityLabel.textContent=capacity===null?"Capacity unavailable":"Max "+Math.round(capacity).toLocaleString()+" mL";
- if(volume===null||capacity===null||capacity<=0){
-  label.textContent="—";
-  fill.setAttribute("d","M35 86 H65 V86 Z");
-  wave.setAttribute("d","M35 86 H65");
-  return;
- }
- const current=Math.max(0,Math.min(capacity,volume)),y=85-(current/capacity)*52;
+ if(startLabel)startLabel.textContent="Start volume: 1,100 mL";
+ if(marker)marker.setAttribute("d","M34 33 H66");
+ if(volume===null){label.textContent="— mL";fill.setAttribute("d","M35 85 H65 V85 Z");wave.setAttribute("d","M35 85 H65");return;}
+ const y=85-(Math.max(0,Math.min(max,volume))/max)*52;
  fill.setAttribute("d","M35 "+y+" Q42 "+(y-4)+" 50 "+y+" T65 "+y+" V85 Q65 88 61 88 H39 Q35 88 35 85 Z");
- wave.setAttribute("d","M35 "+y+" Q42 "+(y-4)+" 50 "+y+" T65 "+y);
- label.textContent=Math.round(volume).toLocaleString()+" mL";
+ wave.setAttribute("d","M35 "+y+" Q42 "+(y-4)+" 50 "+y+" T65 "+y);label.textContent=Math.round(volume).toLocaleString()+" mL";
+}
+function phPoint(v,r=36){const a=(135+(v-6)/4*270)*Math.PI/180;return{x:50+r*Math.cos(a),y:53+r*Math.sin(a)};}
+function phArc(a,b){const p=phPoint(a),q=phPoint(b),large=(b-a)*67.5>180?1:0;return "M"+p.x.toFixed(2)+" "+p.y.toFixed(2)+" A36 36 0 "+large+" 1 "+q.x.toFixed(2)+" "+q.y.toFixed(2);}
+function renderPhDial(v){
+ const track=document.getElementById("autoPhTrack"),green=document.getElementById("autoPhGreen"),needle=document.getElementById("autoPhNeedle"),label=document.getElementById("autoPhValue"),ticks=document.getElementById("autoPhTicks");if(!track||!green||!needle||!label)return;
+ track.setAttribute("d",phArc(6,10));green.setAttribute("d",phArc(7.8,8.5));
+ if(ticks&&!ticks.childElementCount)for(let n=6;n<=10;n++){const p=phPoint(n,45),t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",p.x.toFixed(1));t.setAttribute("y",(p.y+2.5).toFixed(1));t.textContent=n;ticks.appendChild(t);}
+ if(v===null){label.textContent="—";needle.setAttribute("d","M50 53 L50 20");return;}
+ const p=phPoint(Math.max(6,Math.min(10,v)),29);needle.setAttribute("d","M50 53 L"+p.x.toFixed(2)+" "+p.y.toFixed(2));label.textContent=v.toFixed(2);
 }
 function renderAutoBalance(payload){
  const analysis=payload&&Array.isArray(payload.analysis)?payload.analysis[0]:null;
@@ -818,16 +842,16 @@ function renderAutoBalance(payload){
  const traceCapacity=autoNumber(dispensers.trace&&dispensers.trace.deposit);
  const khValue=document.getElementById("autoKhValue"),phValue=document.getElementById("autoPhValue");
  if(khValue)khValue.textContent=kh===null?"— dKH":kh.toFixed(2)+" dKH";
- if(phValue)phValue.textContent=ph===null?"—":ph.toFixed(2);
+  renderPhDial(ph);
  const gaugeY=kh===null?88:Math.max(12,Math.min(88,88-((kh-7)/2)*76));
  const khFill=document.getElementById("autoKhFill"),khLine=document.getElementById("autoKhLine");
  const khColour=kh!==null&&kh>=7.8&&kh<=8.2?"#56d6a0":"#ffbd69";
  if(khFill){khFill.setAttribute("d","M41 "+gaugeY+" H59 V86 H41 Z");khFill.setAttribute("fill",khColour);}
  if(khLine){khLine.setAttribute("d","M34 "+gaugeY+" H66");khLine.setAttribute("stroke",khColour);}
- renderAutoBottle("autoReagent",reagent,reagentCapacity);
- renderAutoBottle("autoKhFluid",khFluid,khCapacity);
- renderAutoBottle("autoCaFluid",caFluid,caCapacity);
- renderAutoBottle("autoTraceFluid",traceFluid,traceCapacity);
+ renderAutoBottle("autoReagent",reagent);
+ renderAutoBottle("autoKhFluid",khFluid);
+ renderAutoBottle("autoCaFluid",caFluid);
+ renderAutoBottle("autoTraceFluid",traceFluid);
  const updated=document.getElementById("autoBalanceUpdated");
  if(updated){
   const stamp=payload&&payload.timestamp?new Date(payload.timestamp):null;
@@ -988,6 +1012,21 @@ setInterval(refreshLevelKeeper,30000);
 }
 </style>
 
+<style>
+.water-widget-grid.autobalance-grid .water-widget.auto-widget>svg.water-icon.kh-range-icon,
+.water-widget-grid.autobalance-grid .water-widget.auto-widget>svg.water-icon.auto-bottle-icon{
+ position:absolute!important;left:50%!important;top:50%!important;width:156%!important;height:57.6%!important;
+ min-height:0!important;max-height:none!important;margin:0!important;flex:none!important;transform:translate(-50%,-50%)!important;overflow:visible!important;
+}
+.water-widget-grid.autobalance-grid .water-widget.auto-widget>svg.water-icon.auto-ph-dial{
+ position:absolute!important;left:50%!important;top:50%!important;width:90%!important;height:57.6%!important;
+ min-height:0!important;max-height:none!important;margin:0!important;flex:none!important;transform:translate(-50%,-50%)!important;overflow:visible!important;
+}
+.water-widget-grid.autobalance-grid .water-widget.auto-widget>.widget-title,
+.water-widget-grid.autobalance-grid .water-widget.auto-widget>.widget-value,
+.water-widget-grid.autobalance-grid .water-widget.auto-widget>.widget-sub{transform:none!important;letter-spacing:normal!important;white-space:normal!important}
+@media(max-width:480px){.water-widget-grid.autobalance-grid .water-widget.auto-widget>svg.water-icon.kh-range-icon,.water-widget-grid.autobalance-grid .water-widget.auto-widget>svg.water-icon.auto-bottle-icon{height:56.4%!important}.water-widget-grid.autobalance-grid .water-widget.auto-widget>svg.water-icon.auto-ph-dial{height:56.4%!important;width:94%!important}}
+</style>
 </html>
 
 <style>
