@@ -967,6 +967,27 @@ refreshLevelKeeper();
 setInterval(refreshLevelKeeper,30000);
 </script>
 </body>
+
+<style>
+/* AutoBalance: override the later generic icon sizing and double the actual SVG artwork width. */
+.water-widget-grid.autobalance-grid .water-widget.auto-widget > svg.water-icon.auto-bottle-icon,
+.water-widget-grid.autobalance-grid .water-widget.auto-widget > svg.water-icon.kh-range-icon{
+  width:156%!important;
+  max-width:none!important;
+  height:48%!important;
+  transform:translate(-50%,-50%) scaleX(2)!important;
+  transform-origin:center center!important;
+}
+@media(max-width:480px){
+  .water-widget-grid.autobalance-grid .water-widget.auto-widget > svg.water-icon.auto-bottle-icon,
+  .water-widget-grid.autobalance-grid .water-widget.auto-widget > svg.water-icon.kh-range-icon{
+    width:160%!important;
+    height:47%!important;
+    transform:translate(-50%,-50%) scaleX(2)!important;
+  }
+}
+</style>
+
 </html>
 
 <style>
