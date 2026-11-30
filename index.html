@@ -683,9 +683,9 @@ function renderRedSea(){
   });
 }
 // RO reservoir display and calculation.
-function openROSettings(){const modal=document.getElementById("roSettingsModal"),input=document.getElementById("roSetLevelInput"),dateInput=document.getElementById("roSetDateInput");input.value=Number.isFinite(Number(data.roReservoirSetLitres))?data.roReservoirSetLitres:"";dateInput.value=data.roReservoirStartDate||today();modal.classList.add("open");input.focus();}
+async function openROSettings(){try{const response=await fetch(RO_SETTINGS_API,{cache:"no-store"});if(response.ok){const remote=await response.json();if(Number.isFinite(Number(remote.setLitres))&&remote.startDate){data.roReservoirSetLitres=Number(remote.setLitres);data.roReservoirStartDate=remote.startDate;localStorage.setItem("reefData",JSON.stringify(data));}}}catch(error){console.warn("Could not load shared RO settings:",error);}const modal=document.getElementById("roSettingsModal"),input=document.getElementById("roSetLevelInput"),dateInput=document.getElementById("roSetDateInput");input.value=Number.isFinite(Number(data.roReservoirSetLitres))?data.roReservoirSetLitres:"";dateInput.value=data.roReservoirStartDate||today();modal.classList.add("open");input.focus();}
 function closeROSettings(event){if(event&&event.target!==document.getElementById("roSettingsModal"))return;document.getElementById("roSettingsModal").classList.remove("open");}
-function saveROSettings(){const input=document.getElementById("roSetLevelInput"),dateInput=document.getElementById("roSetDateInput"),value=Number(input.value),startDate=dateInput.value;if(input.value.trim()===""||!Number.isFinite(value)||value<0||value>25){alert("Enter a reservoir level from 0 to 25 litres.");return;}if(!startDate||startDate>today()){alert("Enter a valid start date that is not in the future.");return;}data.roReservoirSetLitres=Math.round(value*10)/10;data.roReservoirStartDate=startDate;localStorage.setItem("reefData",JSON.stringify(data));document.getElementById("roSettingsModal").classList.remove("open");renderWaterWidgets();}
+async function saveROSettings(){const input=document.getElementById("roSetLevelInput"),dateInput=document.getElementById("roSetDateInput"),value=Number(input.value),startDate=dateInput.value;if(input.value.trim()===""||!Number.isFinite(value)||value<0||value>25){alert("Enter a reservoir level from 0 to 25 litres.");return;}if(!startDate||startDate>today()){alert("Enter a valid start date that is not in the future.");return;}const settings={setLitres:Math.round(value*10)/10,startDate};try{const response=await fetch(RO_SETTINGS_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(settings)});if(!response.ok)throw new Error("HTTP "+response.status);data.roReservoirSetLitres=settings.setLitres;data.roReservoirStartDate=settings.startDate;localStorage.setItem("reefData",JSON.stringify(data));document.getElementById("roSettingsModal").classList.remove("open");renderWaterWidgets();}catch(error){alert("Could not save RO reservoir settings to the shared dashboard. Please try again. "+error.message);}}
 let lastLevelKeeperRefill=0;
 function renderWaterWidgets(refillMl=lastLevelKeeperRefill){const level=data.lastLevelKeeperStatus||"Unknown",levelText=document.getElementById("waterLevelButtonValue");if(levelText)levelText.textContent=level;const refill=Number.isFinite(Number(refillMl))?Math.max(0,Number(refillMl)):0,refillText=document.getElementById("refillButtonValue");if(refillText)refillText.textContent=refill.toLocaleString()+" mL";
 let percent=75,color="#56d6a0";if(level==="High water"){percent=90;color="#ffbd69";}else if(level==="Low water"){percent=50;color="#ffbd69";}const y=12+78*(1-percent/100),waveY=y+3,area=document.getElementById("tankWaterArea"),wave=document.getElementById("tankWaterWave");if(area){area.setAttribute("d","M17 "+waveY+" Q22.5 "+(waveY-5)+" 28 "+waveY+" T39 "+waveY+" T50 "+waveY+" T61 "+waveY+" T72 "+waveY+" T83 "+waveY+" L83 88 L17 88 Z");area.setAttribute("fill",color);}if(wave)wave.setAttribute("d","M17 "+waveY+" Q22.5 "+(waveY-5)+" 28 "+waveY+" T39 "+waveY+" T50 "+waveY+" T61 "+waveY+" T72 "+waveY+" T83 "+waveY);
@@ -694,6 +694,7 @@ const setLevel=Number(data.roReservoirSetLitres),startDate=data.roReservoirStart
 
 // Live Reef Factory Level Keeper data from the Cloudflare Worker.
 const LEVEL_KEEPER_API = "https://reef-temperature.gerbenbouma.workers.dev/levelkeeper";
+const RO_SETTINGS_API = "https://reef-temperature.gerbenbouma.workers.dev/ro-settings";
 
 let levelKeeperRefreshInProgress=false;
 async function refreshLevelKeeper(requestFresh=false){
@@ -805,6 +806,7 @@ function importData(){
 
 document.getElementById("chartParameter").addEventListener("change",drawChart);
 render();
+(async()=>{try{const response=await fetch(RO_SETTINGS_API,{cache:"no-store"});if(response.ok){const remote=await response.json();if(Number.isFinite(Number(remote.setLitres))&&remote.startDate){data.roReservoirSetLitres=Number(remote.setLitres);data.roReservoirStartDate=remote.startDate;localStorage.setItem("reefData",JSON.stringify(data));renderWaterWidgets();}else if(Number.isFinite(Number(data.roReservoirSetLitres))&&data.roReservoirStartDate){await fetch(RO_SETTINGS_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({setLitres:Number(data.roReservoirSetLitres),startDate:data.roReservoirStartDate})});}}}catch(error){console.warn("Shared RO settings are not available:",error);}})();
 refreshLevelKeeper();
 setInterval(refreshLevelKeeper,30000);
 </script>
