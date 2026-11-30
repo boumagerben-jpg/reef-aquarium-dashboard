@@ -62,6 +62,13 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 .water-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.water-card-header h3{margin:0}.water-refresh{width:36px;height:36px;flex:0 0 36px;padding:7px;display:grid;place-items:center;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px}.water-refresh svg{width:21px;height:21px}.water-widget-grid{align-items:stretch}.water-widget .widget-title{font-size:15px}.water-widget .widget-value{font-size:21px}.water-widget.aquarium-widget{grid-column:span 2;gap:10px}.water-widget.aquarium-widget .widget-title{font-size:18px}.water-widget.aquarium-widget .widget-value{font-size:25px}.water-widget .tank-icon{width:164px;height:88px;max-width:100%}.water-widget.refill-widget .widget-title{font-size:16px}.water-widget.refill-widget .widget-value{font-size:23px}.water-widget.ro-widget{justify-content:flex-start;gap:7px}.ro-widget-header{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px}.ro-widget-header .widget-title{font-size:15px;text-align:left}.water-widget .ro-icon{height:78px}.ro-settings{align-self:auto;flex:0 0 29px;width:29px;height:29px;padding:5px}.ro-settings svg{width:18px;height:18px}.water-widget.ro-widget .widget-value{font-size:23px}.levelkeeper-reading-time{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);text-align:center}.water-widget-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:480px){.water-widget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.water-widget.aquarium-widget{grid-column:span 2}.water-widget .tank-icon{width:164px;height:88px}.water-widget.aquarium-widget .widget-title{font-size:17px}.water-widget.aquarium-widget .widget-value{font-size:24px}.water-widget.refill-widget .widget-title,.water-widget.ro-widget .widget-title{font-size:13px}.water-widget.refill-widget .widget-value,.water-widget.ro-widget .widget-value{font-size:19px}}
 
 .water-widget-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.water-widget{grid-column:auto!important;width:100%;min-width:0;min-height:180px;gap:7px}.water-widget.aquarium-widget{grid-column:auto!important;gap:8px}.water-widget.aquarium-widget .widget-title{font-size:15px}.water-widget.aquarium-widget .widget-value{font-size:21px}.water-widget .tank-icon{width:100%;height:88px;max-width:100%;transform:scaleX(1.7)}.water-widget.refill-widget .widget-title{font-size:15px}.water-widget.refill-widget .widget-value{font-size:21px}.water-widget .ro-icon{width:125%;max-width:125%;height:78px;flex:0 0 auto}.water-widget.ro-widget .widget-value{font-size:21px}@media(max-width:480px){.water-widget-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.water-widget{min-height:165px;padding:9px 4px}.water-widget.aquarium-widget{grid-column:auto!important}.water-widget.aquarium-widget .widget-title,.water-widget.refill-widget .widget-title,.water-widget.ro-widget .widget-title{font-size:11px}.water-widget.aquarium-widget .widget-value,.water-widget.refill-widget .widget-value,.water-widget.ro-widget .widget-value{font-size:16px}.water-widget .tank-icon{width:100%;height:80px;transform:scaleX(1.7)}.water-widget .ro-icon{width:125%;max-width:125%;height:78px}.ro-settings{width:24px;height:24px;flex-basis:24px}.ro-settings svg{width:15px;height:15px}}
+
+.autobalance-grid .auto-widget{min-height:180px}
+.autobalance-grid .auto-widget .widget-sub{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:10px}
+.autobalance-grid .auto-widget .auto-bottle-icon{width:76%!important;height:58%!important}
+.autobalance-grid .auto-widget .kh-range-icon{width:72%!important;height:65%!important}
+.autobalance-grid .auto-widget.ph-auto-widget .auto-ph-value{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:31px;font-weight:700;text-align:center}
+@media(max-width:480px){.autobalance-grid .auto-widget{min-height:160px}.autobalance-grid .auto-widget .widget-sub{font-size:9px}.autobalance-grid .auto-widget.ph-auto-widget .auto-ph-value{font-size:25px}}
 </style>
 </head>
 <body>
@@ -97,6 +104,67 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <button class="secondary quick-button" onclick="openParameter('alk')">KH</button>
 <button class="secondary quick-button" onclick="openReefMat()">ReefMat</button>
 </div>
+</div>
+<div class="card" id="autobalance-card">
+<h3>Xepta AutoBalance</h3>
+<div class="water-widget-grid autobalance-grid">
+<button class="water-widget auto-widget kh-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="AutoBalance KH">
+<span class="widget-title">KH</span>
+<svg class="water-icon kh-range-icon" viewBox="0 0 100 100" aria-hidden="true">
+<rect x="39" y="12" width="22" height="76" rx="4" fill="#0a1724" stroke="#a9c5d9" stroke-width="2"/>
+<path id="autoKhFill" d="M41 50 H59 V86 H41 Z" fill="#56d6a0"/>
+<path id="autoKhLine" d="M35 50 H65" stroke="#edf5fc" stroke-width="3" stroke-linecap="round"/>
+<g stroke="#a9c5d9" stroke-width="1.5"><path d="M30 12 H39 M30 42.4 H39 M30 57.6 H39 M30 88 H39"/></g>
+<g fill="#9bb0c4" font-size="8" font-family="sans-serif" text-anchor="end"><text x="27" y="15">9</text><text x="27" y="45">8.2</text><text x="27" y="60">7.8</text><text x="27" y="91">7</text></g>
+</svg>
+<span class="widget-value" id="autoKhValue">— dKH</span>
+</button>
+<button class="water-widget auto-widget ph-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="AutoBalance pH">
+<span class="widget-title">pH</span>
+<span class="auto-ph-value" id="autoPhValue">—</span>
+</button>
+<button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="AutoBalance reagent remaining">
+<span class="widget-title">Reagent</span>
+<svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
+<path id="autoReagentFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
+<path id="autoReagentWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<text id="autoReagentVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
+</svg>
+<span class="widget-sub">Max 1,000 mL</span>
+</button>
+<button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="KH fluid remaining">
+<span class="widget-title">KH fluid</span>
+<svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
+<path id="autoKhFluidFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
+<path id="autoKhFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<text id="autoKhFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
+</svg>
+<span class="widget-sub">Max 1,000 mL</span>
+</button>
+<button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="Ca fluid remaining">
+<span class="widget-title">Ca fluid</span>
+<svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
+<path id="autoCaFluidFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
+<path id="autoCaFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<text id="autoCaFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
+</svg>
+<span class="widget-sub">Max 1,000 mL</span>
+</button>
+<button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="Trace fluid remaining">
+<span class="widget-title">Trace fluid</span>
+<svg class="water-icon auto-bottle-icon" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M40 12 H60 V23 L67 30 V85 Q67 90 62 90 H38 Q33 90 33 85 V30 L40 23 Z" fill="#0a1724" stroke="#a9c5d9" stroke-width="2.5" stroke-linejoin="round"/>
+<path id="autoTraceFluidFill" d="M35 57 Q42 53 50 57 T65 57 V85 Q65 88 61 88 H39 Q35 88 35 85 Z" fill="#4bb8e8"/>
+<path id="autoTraceFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
+<text id="autoTraceFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
+</svg>
+<span class="widget-sub">Max 1,000 mL</span>
+</button>
+</div>
+<div class="small" id="autoBalanceUpdated">Waiting for AutoBalance data…</div>
 </div>
 <div class="card" id="water-ro-card">
 <div class="water-card-header"><h3>Water level &amp; RO reservoir</h3><button class="water-refresh" type="button" onclick="refreshLevelKeeper(true)" aria-label="Refresh Level Keeper reading" title="Refresh reading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4.8 9a7.5 7.5 0 0 1 12.7-2L20 12M4 17v-5h5"/><path d="M19.2 15a7.5 7.5 0 0 1-12.7 2L4 12"/></svg></button></div>
@@ -692,6 +760,76 @@ let percent=75,color="#56d6a0";if(level==="High water"){percent=90;color="#ffbd6
 const cylPct=Math.max(0,Math.min(1,refill/1000)),cylY=84-cylPct*63,cylArea=document.getElementById("cylinderWaterArea"),cylLine=document.getElementById("cylinderWaterLine");if(cylArea){cylArea.setAttribute("d","M30 "+cylY+" H70 V85 H30 Z");cylArea.setAttribute("fill","#4bb8e8");}if(cylLine)cylLine.setAttribute("d","M30 "+cylY+" H70");
 const setLevel=Number(data.roReservoirSetLitres),startDate=data.roReservoirStartDate||today(),dailyUsage=data.levelKeeperDailyUsage||{},usedMl=Object.keys(dailyUsage).filter(date=>date>=startDate&&date<=today()).reduce((sum,date)=>sum+Math.max(0,Number(dailyUsage[date])||0),0),roValue=document.getElementById("roLevelValue"),roSub=document.getElementById("roLevelSub"),roArea=document.getElementById("roWaterArea"),roLine=document.getElementById("roWaterLine"),roPercentLabel=document.getElementById("roPercentLabel");if(!Number.isFinite(setLevel)){if(roValue)roValue.textContent="Set level";if(roSub)roSub.textContent="Capacity: 25 L";if(roArea)roArea.setAttribute("d","M20 86 H80 V86 Z");if(roLine)roLine.setAttribute("d","M20 86 H80");if(roPercentLabel){roPercentLabel.textContent="0%";roPercentLabel.setAttribute("y","78");roPercentLabel.setAttribute("display","none");}}else{const current=Math.max(0,Math.min(25,setLevel-usedMl/1000)),yro=86-current/25*60;if(roValue)roValue.textContent=current.toFixed(1)+" L";if(roSub)roSub.textContent="of 25 L · set "+setLevel.toFixed(1)+" L · used "+(usedMl/1000).toFixed(2)+" L";if(roArea)roArea.setAttribute("d","M20 "+yro+" H80 V82 Q80 86 76 86 H24 Q20 86 20 82 Z");if(roLine)roLine.setAttribute("d","M20 "+yro+" H80");if(roPercentLabel){roPercentLabel.textContent=Math.round(current/25*100)+"%";roPercentLabel.setAttribute("y",String(Math.min(79,Math.max(yro+14,(yro+82)/2))));roPercentLabel.setAttribute("display",current>0?"":"none");}}}
 
+// Live Xepta AutoBalance data from the Cloudflare Worker.
+const AUTOBALANCE_API = "https://reef-temperature.gerbenbouma.workers.dev/autobalance";
+function autoNumber(value){
+ if(typeof value==="number"&&Number.isFinite(value))return value;
+ if(typeof value==="string"){const n=Number(value.replace(/[^0-9.+-]/g,""));return Number.isFinite(n)?n:null;}
+ if(value&&typeof value==="object"){
+  for(const key of ["remainingMl","remainingML","remaining","volumeMl","volumeML","volume","ml","value","current","level"]){
+   if(value[key]!==undefined){const n=autoNumber(value[key]);if(n!==null)return n;}
+  }
+ }
+ return null;
+}
+function findAutoMetric(root,aliases){
+ const wanted=new Set(aliases.map(k=>k.toLowerCase().replace(/[^a-z0-9]/g,"")));
+ function walk(node){
+  if(!node||typeof node!=="object")return null;
+  if(Array.isArray(node)){for(const item of node){const found=walk(item);if(found!==null)return found;}return null;}
+  for(const [key,value] of Object.entries(node)){
+   const normalized=key.toLowerCase().replace(/[^a-z0-9]/g,"");
+   if(wanted.has(normalized)){const n=autoNumber(value);if(n!==null)return n;}
+  }
+  for(const value of Object.values(node)){const found=walk(value);if(found!==null)return found;}
+  return null;
+ }
+ return walk(root);
+}
+function renderAutoBottle(prefix,volume){
+ const fill=document.getElementById(prefix+"Fill"),wave=document.getElementById(prefix+"Wave"),label=document.getElementById(prefix+"Volume");
+ if(!fill||!wave||!label)return;
+ if(volume===null){label.textContent="—";fill.setAttribute("d","M35 86 H65 V86 Z");wave.setAttribute("d","M35 86 H65");return;}
+ const current=Math.max(0,Math.min(1000,volume)),y=85-(current/1000)*52;
+ fill.setAttribute("d","M35 "+y+" Q42 "+(y-4)+" 50 "+y+" T65 "+y+" V85 Q65 88 61 88 H39 Q35 88 35 85 Z");
+ wave.setAttribute("d","M35 "+y+" Q42 "+(y-4)+" 50 "+y+" T65 "+y);
+ label.textContent=Math.round(volume).toLocaleString()+"";
+}
+function renderAutoBalance(payload){
+ const system=payload&&payload.system?payload.system:{};
+ const kh=autoNumber(system.latestKh)??findAutoMetric(payload,["latestKh","kh","alkalinity","dKH"]);
+ const ph=findAutoMetric(payload,["latestPh","ph","pH","currentPh"]);
+ const reagent=findAutoMetric(payload,["reagentRemainingMl","reagentRemaining","reagentVolumeMl","reagentVolume","reagentMl","remainingReagent","reagent"]);
+ const khFluid=findAutoMetric(payload,["khFluidRemainingMl","khFluidRemaining","khFluidVolumeMl","khFluidVolume","remainingKhFluid","khFluid","khReagent"]);
+ const caFluid=findAutoMetric(payload,["caFluidRemainingMl","caFluidRemaining","caFluidVolumeMl","caFluidVolume","remainingCaFluid","caFluid","calciumFluid","caReagent"]);
+ const traceFluid=findAutoMetric(payload,["traceFluidRemainingMl","traceFluidRemaining","traceFluidVolumeMl","traceFluidVolume","remainingTraceFluid","traceFluid","traceReagent"]);
+ const khValue=document.getElementById("autoKhValue"),phValue=document.getElementById("autoPhValue");
+ if(khValue)khValue.textContent=kh===null?"— dKH":kh.toFixed(2)+" dKH";
+ if(phValue)phValue.textContent=ph===null?"—":ph.toFixed(2);
+ const gaugeY=kh===null?88:Math.max(12,Math.min(88,88-((kh-7)/2)*76));
+ const khFill=document.getElementById("autoKhFill"),khLine=document.getElementById("autoKhLine");
+ const khColour=kh!==null&&kh>=7.8&&kh<=8.2?"#56d6a0":"#ffbd69";
+ if(khFill){khFill.setAttribute("d","M41 "+gaugeY+" H59 V86 H41 Z");khFill.setAttribute("fill",khColour);}
+ if(khLine){khLine.setAttribute("d","M34 "+gaugeY+" H66");khLine.setAttribute("stroke",khColour);}
+ renderAutoBottle("autoReagent",reagent);
+ renderAutoBottle("autoKhFluid",khFluid);
+ renderAutoBottle("autoCaFluid",caFluid);
+ renderAutoBottle("autoTraceFluid",traceFluid);
+ const updated=document.getElementById("autoBalanceUpdated");
+ if(updated){const stamp=payload&&payload.timestamp?new Date(payload.timestamp):null;updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?"Last updated: "+stamp.toLocaleString():"AutoBalance readings loaded.";}
+}
+async function refreshAutoBalance(){
+ const updated=document.getElementById("autoBalanceUpdated");
+ try{
+  const response=await fetch(AUTOBALANCE_API,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const payload=await response.json();
+  renderAutoBalance(payload);
+ }catch(error){
+  if(updated)updated.textContent="AutoBalance data unavailable: "+error.message;
+ }
+}
+
 // Live Reef Factory Level Keeper data from the Cloudflare Worker.
 const LEVEL_KEEPER_API = "https://reef-temperature.gerbenbouma.workers.dev/levelkeeper";
 const RO_SETTINGS_API = "https://reef-temperature.gerbenbouma.workers.dev/ro-settings";
@@ -806,6 +944,8 @@ function importData(){
 
 document.getElementById("chartParameter").addEventListener("change",drawChart);
 render();
+refreshAutoBalance();
+setInterval(refreshAutoBalance,30000);
 (async()=>{try{const response=await fetch(RO_SETTINGS_API,{cache:"no-store"});if(response.ok){const remote=await response.json();if(Number.isFinite(Number(remote.setLitres))&&remote.startDate){data.roReservoirSetLitres=Number(remote.setLitres);data.roReservoirStartDate=remote.startDate;localStorage.setItem("reefData",JSON.stringify(data));renderWaterWidgets();}else if(Number.isFinite(Number(data.roReservoirSetLitres))&&data.roReservoirStartDate){await fetch(RO_SETTINGS_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({setLitres:Number(data.roReservoirSetLitres),startDate:data.roReservoirStartDate})});}}}catch(error){console.warn("Shared RO settings are not available:",error);}})();
 refreshLevelKeeper();
 setInterval(refreshLevelKeeper,30000);
