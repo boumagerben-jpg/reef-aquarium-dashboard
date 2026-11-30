@@ -131,7 +131,7 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <path id="autoReagentWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
 <text id="autoReagentVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
 </svg>
-<span class="widget-sub">Max 1,000 mL</span>
+<span class="widget-sub" id="autoReagentCapacity">Capacity unavailable</span>
 </button>
 <button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="KH fluid remaining">
 <span class="widget-title">KH fluid</span>
@@ -141,7 +141,7 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <path id="autoKhFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
 <text id="autoKhFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
 </svg>
-<span class="widget-sub">Max 1,000 mL</span>
+<span class="widget-sub" id="autoKhFluidCapacity">Capacity unavailable</span>
 </button>
 <button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="Ca fluid remaining">
 <span class="widget-title">Ca fluid</span>
@@ -151,7 +151,7 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <path id="autoCaFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
 <text id="autoCaFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
 </svg>
-<span class="widget-sub">Max 1,000 mL</span>
+<span class="widget-sub" id="autoCaFluidCapacity">Capacity unavailable</span>
 </button>
 <button class="water-widget auto-widget bottle-auto-widget" type="button" onclick="openEquipment('Xepta autoBalance')" aria-label="Trace fluid remaining">
 <span class="widget-title">Trace fluid</span>
@@ -161,7 +161,7 @@ hr{border:0;border-top:1px solid var(--border);margin:12px 0}
 <path id="autoTraceFluidWave" d="M35 57 Q42 53 50 57 T65 57" fill="none" stroke="#bdeeff" stroke-width="2"/>
 <text id="autoTraceFluidVolume" x="50" y="72" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#edf5fc" stroke="#0a1724" stroke-width="1" paint-order="stroke">—</text>
 </svg>
-<span class="widget-sub">Max 1,000 mL</span>
+<span class="widget-sub" id="autoTraceFluidCapacity">Capacity unavailable</span>
 </button>
 </div>
 <div class="small" id="autoBalanceUpdated">Waiting for AutoBalance data…</div>
@@ -786,23 +786,35 @@ function findAutoMetric(root,aliases){
  }
  return walk(root);
 }
-function renderAutoBottle(prefix,volume){
- const fill=document.getElementById(prefix+"Fill"),wave=document.getElementById(prefix+"Wave"),label=document.getElementById(prefix+"Volume");
+function renderAutoBottle(prefix,volume,capacity){
+ const fill=document.getElementById(prefix+"Fill"),wave=document.getElementById(prefix+"Wave"),label=document.getElementById(prefix+"Volume"),capacityLabel=document.getElementById(prefix+"Capacity");
  if(!fill||!wave||!label)return;
- if(volume===null){label.textContent="—";fill.setAttribute("d","M35 86 H65 V86 Z");wave.setAttribute("d","M35 86 H65");return;}
- const current=Math.max(0,Math.min(1000,volume)),y=85-(current/1000)*52;
+ if(capacityLabel)capacityLabel.textContent=capacity===null?"Capacity unavailable":"Max "+Math.round(capacity).toLocaleString()+" mL";
+ if(volume===null||capacity===null||capacity<=0){
+  label.textContent="—";
+  fill.setAttribute("d","M35 86 H65 V86 Z");
+  wave.setAttribute("d","M35 86 H65");
+  return;
+ }
+ const current=Math.max(0,Math.min(capacity,volume)),y=85-(current/capacity)*52;
  fill.setAttribute("d","M35 "+y+" Q42 "+(y-4)+" 50 "+y+" T65 "+y+" V85 Q65 88 61 88 H39 Q35 88 35 85 Z");
  wave.setAttribute("d","M35 "+y+" Q42 "+(y-4)+" 50 "+y+" T65 "+y);
  label.textContent=Math.round(volume).toLocaleString()+"";
 }
 function renderAutoBalance(payload){
- const system=payload&&payload.system?payload.system:{};
- const kh=autoNumber(system.latestKh)??findAutoMetric(payload,["latestKh","kh","alkalinity","dKH"]);
- const ph=findAutoMetric(payload,["latestPh","ph","pH","currentPh"]);
- const reagent=findAutoMetric(payload,["reagentRemainingMl","reagentRemaining","reagentVolumeMl","reagentVolume","reagentMl","remainingReagent","reagent"]);
- const khFluid=findAutoMetric(payload,["khFluidRemainingMl","khFluidRemaining","khFluidVolumeMl","khFluidVolume","remainingKhFluid","khFluid","khReagent"]);
- const caFluid=findAutoMetric(payload,["caFluidRemainingMl","caFluidRemaining","caFluidVolumeMl","caFluidVolume","remainingCaFluid","caFluid","calciumFluid","caReagent"]);
- const traceFluid=findAutoMetric(payload,["traceFluidRemainingMl","traceFluidRemaining","traceFluidVolumeMl","traceFluidVolume","remainingTraceFluid","traceFluid","traceReagent"]);
+ const analysis=payload&&Array.isArray(payload.analysis)?payload.analysis[0]:null;
+ const completed=analysis&&analysis.isFinished===true;
+ const kh=completed?autoNumber(analysis.khResult):null;
+ const ph=analysis?autoNumber(analysis.firstPh):null;
+ const dispensers=payload&&payload.dispensers?payload.dispensers:{};
+ const reagent=autoNumber(dispensers.reagent&&dispensers.reagent.depositLeft);
+ const reagentCapacity=autoNumber(dispensers.reagent&&dispensers.reagent.deposit);
+ const khFluid=autoNumber(dispensers.kh&&dispensers.kh.depositLeft);
+ const khCapacity=autoNumber(dispensers.kh&&dispensers.kh.deposit);
+ const caFluid=autoNumber(dispensers.ca&&dispensers.ca.depositLeft);
+ const caCapacity=autoNumber(dispensers.ca&&dispensers.ca.deposit);
+ const traceFluid=autoNumber(dispensers.trace&&dispensers.trace.depositLeft);
+ const traceCapacity=autoNumber(dispensers.trace&&dispensers.trace.deposit);
  const khValue=document.getElementById("autoKhValue"),phValue=document.getElementById("autoPhValue");
  if(khValue)khValue.textContent=kh===null?"— dKH":kh.toFixed(2)+" dKH";
  if(phValue)phValue.textContent=ph===null?"—":ph.toFixed(2);
@@ -811,12 +823,15 @@ function renderAutoBalance(payload){
  const khColour=kh!==null&&kh>=7.8&&kh<=8.2?"#56d6a0":"#ffbd69";
  if(khFill){khFill.setAttribute("d","M41 "+gaugeY+" H59 V86 H41 Z");khFill.setAttribute("fill",khColour);}
  if(khLine){khLine.setAttribute("d","M34 "+gaugeY+" H66");khLine.setAttribute("stroke",khColour);}
- renderAutoBottle("autoReagent",reagent);
- renderAutoBottle("autoKhFluid",khFluid);
- renderAutoBottle("autoCaFluid",caFluid);
- renderAutoBottle("autoTraceFluid",traceFluid);
+ renderAutoBottle("autoReagent",reagent,reagentCapacity);
+ renderAutoBottle("autoKhFluid",khFluid,khCapacity);
+ renderAutoBottle("autoCaFluid",caFluid,caCapacity);
+ renderAutoBottle("autoTraceFluid",traceFluid,traceCapacity);
  const updated=document.getElementById("autoBalanceUpdated");
- if(updated){const stamp=payload&&payload.timestamp?new Date(payload.timestamp):null;updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?"Last updated: "+stamp.toLocaleString():"AutoBalance readings loaded.";}
+ if(updated){
+  const stamp=payload&&payload.timestamp?new Date(payload.timestamp):null;
+  updated.textContent=stamp&&!Number.isNaN(stamp.getTime())?"Last updated: "+stamp.toLocaleString():"AutoBalance readings loaded.";
+ }
 }
 async function refreshAutoBalance(){
  const updated=document.getElementById("autoBalanceUpdated");
